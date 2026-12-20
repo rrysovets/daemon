@@ -68,10 +68,10 @@ class SMPDemon:
 
         if future is not None:
             self._loop.call_soon_threadsafe(
-                lambda: future.set_result(packet),
-                future,
+                future.set_result,
                 packet,
             )
+            
 
 
     
