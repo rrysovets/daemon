@@ -1,16 +1,16 @@
 from loguru import logger
-
+import sys
 logger.remove()
 
 
 
 
 logger.add(
-    sink=lambda message: print(message, end=""),
+    sink=sys.stdout,
     format=(
         "<blue>{time:YYYY-MM-DD HH:mm:ss}</blue> | "
         "<green>[SMP]</green> | "
-        "{level: <8}| "
+
         "{message}"
     ),
     level="DEBUG",
